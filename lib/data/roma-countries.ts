@@ -113,7 +113,7 @@ export const ROMA_COUNTRIES: RomaCountry[] = [
     liturgy: "needed",
     liturgyNote: "Moldovan Orthodox liturgy used; no Roma-specific materials",
     knownWorkers: "Moldovan Orthodox Church, some Protestant mission groups",
-    sourceUrl: "https://www.worldbank.org/en/country/moldova/brief/roma-in-moldova",
+    sourceUrl: "https://minorityrights.org/communities/roma-20/",
   },
   {
     iso: "RS",
