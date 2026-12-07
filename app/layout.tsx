@@ -5,6 +5,7 @@ import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import LanguageProvider from "@/components/LanguageProvider";
 import { DEFAULT_LOCALE, isLocale } from "@/lib/i18n";
+import { buildPath } from "@/lib/i18n/routes";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -13,8 +14,11 @@ const spaceGrotesk = Space_Grotesk({
   weight: ["300", "400", "500", "600", "700"],
 });
 
-const CLARITY_PROJECT_ID =
-  process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID ?? "wv1xd8wkj4";
+// Microsoft Clarity (project wv1xd8wkj4) and Google Analytics load only through the mission's cookie banner, served by
+// KRM Hub with the IDs set there (Channels > Websites), and only after the visitor's yes (Martin, 7 Dec 2026: "Yes add
+// it but make it really compliant"). Never load a tracker beside it, not even in a cookieless mode. Vercel Analytics
+// stores nothing on the device and stays.
+const CONSENT = "https://krm-hub.vercel.app/api/consent?site=romamission.eu";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -52,9 +56,7 @@ export default async function RootLayout({
       >
         <LanguageProvider>{children}</LanguageProvider>
         <Analytics />
-        <Script id="ms-clarity" strategy="afterInteractive">
-          {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${CLARITY_PROJECT_ID}");`}
-        </Script>
+        <Script id="krm-consent" src={CONSENT} strategy="afterInteractive" data-privacy={buildPath(lang, "privacy")} />
       </body>
     </html>
   );

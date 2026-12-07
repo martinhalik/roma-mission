@@ -40,6 +40,7 @@ export interface Dictionary {
     copyrightShort: string;
     privacyPolicy: string;
     termsOfUse: string;
+    cookieSettings: string;
     light: string;
     dark: string;
     switchToLight: string;

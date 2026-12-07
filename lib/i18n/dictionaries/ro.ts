@@ -42,6 +42,7 @@ const ro: Dictionary = {
     copyrightShort: "© 2026 Misiunea Creștină pentru Romi.",
     privacyPolicy: "Politica de confidențialitate",
     termsOfUse: "Termeni de utilizare",
+    cookieSettings: "Setări cookie-uri",
     light: "Luminos",
     dark: "Întunecat",
     switchToLight: "Comută la modul luminos",
@@ -1212,7 +1213,7 @@ const ro: Dictionary = {
   privacyPolicy: {
     eyebrow: "Informații juridice",
     title: "Politica de confidențialitate",
-    lastUpdated: "Ultima actualizare: ianuarie 2026",
+    lastUpdated: "Ultima actualizare: decembrie 2026",
     intro: {
       heading: "1. Introducere",
       body: "Christian Roma Mission („noi”, „al nostru” sau „nouă”) se angajează să vă protejeze confidențialitatea. Această Politică de confidențialitate explică modul în care colectăm, utilizăm, divulgăm și protejăm informațiile dumneavoastră atunci când vizitați site-ul nostru sau faceți o donație.",
@@ -1249,7 +1250,7 @@ const ro: Dictionary = {
     },
     cookies: {
       heading: "7. Cookie-uri",
-      body: "Site-ul nostru utilizează cookie-uri esențiale pentru a funcționa corect. Folosim, de asemenea, Microsoft Clarity și Vercel Analytics pentru a înțelege modul în care vizitatorii interacționează cu site-ul; aceste instrumente pot seta cookie-uri și pot înregistra date de utilizare anonimizate, precum vizualizări de pagină, clicuri și înregistrări de sesiune. Nu folosim cookie-uri publicitare și nu vindem datele dumneavoastră. Puteți dezactiva cookie-urile din setările browserului, însă acest lucru poate afecta funcționalitatea site-ului.",
+      body: "Site-ul nostru folosește doar cookie-urile de care are nevoie pentru a funcționa. Google Analytics și Microsoft Clarity, care ne arată cum este citit site-ul pentru a-l putea îmbunătăți, pornesc doar după ce vă dați acordul în bannerul de cookie-uri; până atunci nu se urmărește nimic. Vă puteți schimba alegerea oricând din „Setări cookie-uri”, în partea de jos a paginii; un refuz le șterge cookie-urile. Vercel Analytics numără vizualizările paginilor fără cookie-uri și fără a vă identifica. Nu folosim cookie-uri de publicitate și nu vă vindem datele.",
     },
     security: {
       heading: "8. Securitate",

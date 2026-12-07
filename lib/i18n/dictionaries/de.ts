@@ -42,6 +42,7 @@ const de: Dictionary = {
     copyrightShort: "© 2026 Christliche Roma-Mission.",
     privacyPolicy: "Datenschutz",
     termsOfUse: "Nutzungsbedingungen",
+    cookieSettings: "Cookie-Einstellungen",
     light: "Hell",
     dark: "Dunkel",
     switchToLight: "Zum hellen Modus wechseln",
@@ -1212,7 +1213,7 @@ const de: Dictionary = {
   privacyPolicy: {
     eyebrow: "Rechtliches",
     title: "Datenschutzerklärung",
-    lastUpdated: "Zuletzt aktualisiert: Januar 2026",
+    lastUpdated: "Zuletzt aktualisiert: Dezember 2026",
     intro: {
       heading: "1. Einleitung",
       body: "Die Christian Roma Mission („wir“, „uns“ oder „unser“) verpflichtet sich, Ihre Privatsphäre zu schützen. Diese Datenschutzerklärung erläutert, wie wir Ihre Daten erheben, verwenden, weitergeben und schützen, wenn Sie unsere Website besuchen oder eine Spende tätigen.",
@@ -1249,7 +1250,7 @@ const de: Dictionary = {
     },
     cookies: {
       heading: "7. Cookies",
-      body: "Unsere Website verwendet notwendige Cookies, um ordnungsgemäß zu funktionieren. Wir nutzen außerdem Microsoft Clarity und Vercel Analytics, um zu verstehen, wie Besucher die Website verwenden; diese Dienste können Cookies setzen und anonymisierte Nutzungsdaten wie Seitenaufrufe, Klicks und Sitzungsaufzeichnungen erfassen. Wir verwenden keine Werbe-Cookies und verkaufen Ihre Daten nicht. Sie können Cookies in den Einstellungen Ihres Browsers deaktivieren; dies kann jedoch die Funktionsfähigkeit der Website beeinträchtigen.",
+      body: "Unsere Website verwendet nur die Cookies, die sie zum Funktionieren braucht. Google Analytics und Microsoft Clarity, die uns zeigen, wie die Website gelesen wird, damit wir sie verbessern können, laufen erst, nachdem Sie im Cookie-Banner zugestimmt haben; bis dahin wird nichts erfasst. Sie können Ihre Wahl jederzeit unter „Cookie-Einstellungen“ unten auf der Seite ändern; eine Ablehnung löscht deren Cookies. Vercel Analytics zählt Seitenaufrufe ohne Cookies und ohne Sie zu identifizieren. Wir verwenden keine Werbe-Cookies und verkaufen Ihre Daten nicht.",
     },
     security: {
       heading: "8. Sicherheit",
