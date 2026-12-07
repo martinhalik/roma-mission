@@ -42,6 +42,7 @@ const cs: Dictionary = {
     copyrightShort: "© 2026 Křesťanská romská misie.",
     privacyPolicy: "Zásady ochrany osobních údajů",
     termsOfUse: "Podmínky použití",
+    cookieSettings: "Nastavení cookies",
     light: "Světlý",
     dark: "Tmavý",
     switchToLight: "Přepnout na světlý režim",
@@ -1208,7 +1209,7 @@ const cs: Dictionary = {
   privacyPolicy: {
     eyebrow: "Právní informace",
     title: "Zásady ochrany osobních údajů",
-    lastUpdated: "Poslední aktualizace: leden 2026",
+    lastUpdated: "Poslední aktualizace: prosinec 2026",
     intro: {
       heading: "1. Úvod",
       body: "Christian Roma Mission (dále „my“, „nás“ nebo „naše“) se zavazuje chránit vaše soukromí. Tyto Zásady ochrany osobních údajů vysvětlují, jak shromažďujeme, používáme, zpřístupňujeme a chráníme vaše údaje, když navštívíte naše webové stránky nebo poskytnete dar.",
@@ -1245,7 +1246,7 @@ const cs: Dictionary = {
     },
     cookies: {
       heading: "7. Soubory cookie",
-      body: "Naše webové stránky používají nezbytné soubory cookie potřebné k jejich správnému fungování. Používáme také nástroje Microsoft Clarity a Vercel Analytics, abychom porozuměli tomu, jak návštěvníci stránky používají; tyto nástroje mohou nastavovat soubory cookie a zaznamenávat anonymizovaná data o používání, jako jsou zobrazení stránek, kliknutí a záznamy relací. Nepoužíváme reklamní cookies a vaše údaje neprodáváme. Soubory cookie můžete zakázat v nastavení svého prohlížeče, což však může ovlivnit funkčnost stránek.",
+      body: "Naše webová stránka používá jen soubory cookie, které potřebuje ke svému fungování. Google Analytics a Microsoft Clarity, které nám ukazují, jak se stránka čte, abychom ji mohli zlepšovat, se spustí až po vašem souhlasu v liště o cookies; do té doby se nic nesleduje. Svou volbu můžete kdykoli změnit přes „Nastavení cookies“ v dolní části stránky; nesouhlas jejich cookies smaže. Vercel Analytics počítá zobrazení stránek bez cookies a bez toho, aby vás identifikoval. Reklamní cookies nepoužíváme a vaše údaje neprodáváme.",
     },
     security: {
       heading: "8. Bezpečnost",

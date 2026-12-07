@@ -42,6 +42,7 @@ const en: Dictionary = {
     copyrightShort: "© 2026 Christian Roma Mission.",
     privacyPolicy: "Privacy Policy",
     termsOfUse: "Terms of Use",
+    cookieSettings: "Cookie settings",
     light: "Light",
     dark: "Dark",
     switchToLight: "Switch to light mode",
@@ -1211,7 +1212,7 @@ const en: Dictionary = {
   privacyPolicy: {
     eyebrow: "Legal",
     title: "Privacy Policy",
-    lastUpdated: "Last updated: January 2026",
+    lastUpdated: "Last updated: December 2026",
     intro: {
       heading: "1. Introduction",
       body: "Christian Roma Mission (“we,” “our,” or “us”) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or make a donation.",
@@ -1248,7 +1249,7 @@ const en: Dictionary = {
     },
     cookies: {
       heading: "7. Cookies",
-      body: "Our website uses essential cookies to function properly. We also use Microsoft Clarity and Vercel Analytics to understand how visitors interact with the site; these tools may set cookies and record anonymized usage data such as page views, clicks, and session replays. We do not use advertising cookies and do not sell your data. You may disable cookies through your browser settings, though this may affect website functionality.",
+      body: "Our website uses only the cookies it needs to work. Google Analytics and Microsoft Clarity, which show us how the site is read so that we can improve it, run only after you agree in the cookie banner; until then nothing is tracked. You can change your choice at any time under “Cookie settings” at the bottom of the page; a no deletes their cookies. Vercel Analytics counts page views without cookies and without identifying you. We do not use advertising cookies and do not sell your data.",
     },
     security: {
       heading: "8. Security",

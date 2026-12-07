@@ -190,6 +190,13 @@ export default function Footer() {
               >
                 {t("footer.termsOfUse")}
               </LocaleLink>
+              <button
+                type="button"
+                data-cookie-settings
+                className="text-[11px] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
+              >
+                {t("footer.cookieSettings")}
+              </button>
               <div className="w-px h-3 bg-[var(--border-strong)]" />
               <ThemeToggle />
               <LanguageSwitcher variant="footer" />
@@ -280,6 +287,9 @@ export default function Footer() {
               <LocaleLink routeKey="terms" className="text-[10px] text-[var(--text-muted)]">
                 {t("footer.termsOfUse")}
               </LocaleLink>
+              <button type="button" data-cookie-settings className="text-[10px] text-[var(--text-muted)]">
+                {t("footer.cookieSettings")}
+              </button>
             </div>
             <div className="flex items-center gap-4 pt-1">
               <ThemeToggle />
