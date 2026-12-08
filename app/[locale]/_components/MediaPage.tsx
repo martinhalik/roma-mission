@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CTASection from "@/components/CTASection";
@@ -14,11 +15,13 @@ import {
   type MediaItem,
   type MediaLanguageFilter,
 } from "@/lib/media-data";
+import { filmPath, type FilmCard } from "@/lib/film";
 import SectionLabel from "@/components/SectionLabel";
+import LangBadge from "@/components/LangBadge";
 import MediaBadges from "@/components/MediaBadges";
 import { useTranslation } from "@/components/LanguageProvider";
 
-export default function MediaPage() {
+export default function MediaPage({ films: allFilms }: { films: FilmCard[] }) {
   const [activeVideoId, setActiveVideoId] = useState<string | null>(null);
   const [activeFilterId, setActiveFilterId] = useState<string>("all");
   const { t, locale } = useTranslation();
@@ -34,6 +37,11 @@ export default function MediaPage() {
 
   const filteredItems = visibleItems.filter((item) =>
     matchesFilter(item, activeFilter),
+  );
+
+  // Films of others with subtitles of ours: each only in the language it is subtitled in.
+  const films = allFilms.filter(
+    (film) => activeFilter.langs === null || activeFilter.langs.includes(film.locale),
   );
 
   const documentary = filteredItems.find((item) => item.tag === "DOCUMENTARY");
@@ -81,7 +89,7 @@ export default function MediaPage() {
         visibleItems={visibleItems}
       />
 
-      {filteredItems.length === 0 ? (
+      {filteredItems.length === 0 && films.length === 0 ? (
         <EmptyState filter={activeFilter} />
       ) : (
         <>
@@ -331,6 +339,65 @@ export default function MediaPage() {
                       </button>
                     );
                   })}
+                </div>
+              </section>
+              <div className="h-px bg-[var(--border-default)] mx-5 md:mx-[120px]" />
+            </>
+          )}
+
+          {/* ── Films with our subtitles ── */}
+          {films.length > 0 && (
+            <>
+              <section className="px-5 md:px-[120px] py-16 md:py-[100px] bg-[var(--bg-card)]">
+                <div className="flex flex-col gap-4 max-w-[500px] mb-10 md:mb-12">
+                  <SectionLabel text="Film" />
+                  <h2 className="text-[28px] md:text-[36px] font-bold tracking-[-1px] text-[var(--text-primary)] leading-[0.95]">
+                    So slovenskými titulkami
+                  </h2>
+                </div>
+
+                <div className="flex flex-col md:flex-row gap-4 md:gap-6">
+                  {films.map((film) => (
+                    <Link
+                      key={film.slug}
+                      href={filmPath(film)}
+                      className="flex flex-col gap-0 bg-[var(--bg-primary)] border border-[var(--border-default)] md:max-w-[480px] text-left group hover:border-[var(--gold)]/50 transition-colors duration-200 overflow-hidden"
+                    >
+                      <div
+                        className="w-full h-[200px] bg-cover bg-center relative flex items-center justify-center"
+                        style={{ backgroundImage: `url('${ytThumb(film.videoId)}')` }}
+                      >
+                        <div className="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors duration-200" />
+                        <div className="relative w-12 h-12 rounded-full bg-[var(--gold)] flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
+                          <div className="w-0 h-0 border-t-[8px] border-t-transparent border-b-[8px] border-b-transparent border-l-[14px] border-l-[var(--on-accent)] ml-1" />
+                        </div>
+                      </div>
+
+                      <div className="flex flex-col gap-4 p-6 md:p-7 flex-1">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <LangBadge variant="sub" flag="🇸🇰" label="Titulky" />
+                        </div>
+
+                        <div>
+                          <h3 className="text-[15px] md:text-[16px] font-bold text-[var(--text-primary)] leading-[1.3] group-hover:text-[var(--gold)] transition-colors duration-200 mb-2">
+                            {film.title}
+                          </h3>
+                          <p className="text-[12px] md:text-[13px] text-[var(--text-secondary)] leading-[1.6]">
+                            {film.subtitle}. {film.description}
+                          </p>
+                        </div>
+
+                        <div className="flex items-center justify-between gap-4 mt-auto pt-3 border-t border-[var(--border-default)]">
+                          <p className="text-[11px] text-[var(--text-muted)]">
+                            {film.director}, {film.year}
+                          </p>
+                          <span className="text-[11px] text-[var(--text-muted)] whitespace-nowrap">
+                            {film.duration}
+                          </span>
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
                 </div>
               </section>
               <div className="h-px bg-[var(--border-default)] mx-5 md:mx-[120px]" />
