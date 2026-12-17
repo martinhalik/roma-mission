@@ -882,6 +882,8 @@ export interface Dictionary {
       heading: string;
       body: string;
     };
+    /** The accounts of zivotysvatych.sk and .cz, which are in Slovak and Czech only. */
+    livesOfSaints?: { heading: string; body: string };
     security: {
       heading: string;
       body: string;
