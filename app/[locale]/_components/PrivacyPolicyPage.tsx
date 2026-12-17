@@ -96,6 +96,12 @@ export default function PrivacyPolicyPage() {
           {livesOfSaints && (
             <Section id="zivoty-svatych" title={livesOfSaints.heading}>
               {livesOfSaints.body}
+              <a
+                href={livesOfSaints.link.href}
+                className="text-[var(--gold)] hover:opacity-80 transition-opacity break-words"
+              >
+                {livesOfSaints.link.label}
+              </a>
             </Section>
           )}
 

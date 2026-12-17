@@ -1250,7 +1250,8 @@ const cs: Dictionary = {
     },
     livesOfSaints: {
       heading: "8. Životy svatých (zivotysvatych.cz, zivotysvatych.sk)",
-      body: "Číst a poslouchat můžete bez přihlášení; co jste přečetli, si pak pamatuje jen váš prohlížeč. Pokud se přihlásíte, uchováváme vaše jméno, e-mail nebo telefon a to, které životy jste četli a poslouchali, kdy a kde jste přestali, abyste mohli pokračovat na každém zařízení a abychom vám mohli odpovědět na připomínky. Přes Google nebo Facebook od nich dostaneme jen jméno a e-mail. Heslo, pokud si ho vytvoříte, neznáme, uchováváme jen jeho otisk. E-mail napsaný u připomínky použijeme jen na zprávu o ní. Tlačítkem „Zrušit účet a smazat údaje“ se všechno hned smaže; z vašich připomínek zůstanou jen slova, bez jména.",
+      body: "Životy svatých mají vlastní stránku o ochraně údajů: ",
+      link: { label: "zivotysvatych.cz/cs/ochrana-udaju", href: "https://zivotysvatych.cz/cs/ochrana-udaju/" },
     },
     security: {
       heading: "9. Bezpečnost",
