@@ -1247,16 +1247,20 @@ const sk: Dictionary = {
       heading: "7. Súbory cookie",
       body: "Naša webová stránka používa len súbory cookie, ktoré potrebuje na fungovanie. Google Analytics a Microsoft Clarity, ktoré nám ukazujú, ako sa stránka číta, aby sme ju mohli zlepšovať, sa spustia až po vašom súhlase v lište o cookies; dovtedy sa nič nesleduje. Voľbu môžete kedykoľvek zmeniť cez „Nastavenie cookies“ v spodnej časti stránky; nesúhlas ich cookies vymaže. Vercel Analytics počíta zobrazenia stránok bez cookies a bez toho, aby vás identifikoval. Reklamné cookies nepoužívame a vaše údaje nepredávame.",
     },
+    livesOfSaints: {
+      heading: "8. Životy svätých (zivotysvatych.sk, zivotysvatych.cz)",
+      body: "Čítať a počúvať môžete bez prihlásenia; čo ste prečítali, si potom pamätá len váš prehliadač. Ak sa prihlásite, uchovávame vaše meno, e-mail alebo telefón a to, ktoré životy ste čítali a počúvali, kedy a kde ste prestali, aby ste mohli pokračovať na každom zariadení a aby sme vám mohli odpovedať na pripomienky. Cez Google alebo Facebook od nich dostaneme len meno a e-mail. Heslo, ak si ho vytvoríte, nepoznáme, uchovávame len jeho odtlačok. E-mail napísaný pri pripomienke použijeme len na správu o nej. Tlačidlom „Zrušiť účet a zmazať údaje“ sa všetko hneď zmaže; z vašich pripomienok zostanú len slová, bez mena.",
+    },
     security: {
-      heading: "8. Bezpečnosť",
+      heading: "9. Bezpečnosť",
       body: "Prijímame primerané technické a organizačné opatrenia na ochranu vašich osobných údajov pred neoprávneným prístupom, zmenou, sprístupnením alebo zničením.",
     },
     changes: {
-      heading: "9. Zmeny týchto zásad",
+      heading: "10. Zmeny týchto zásad",
       body: "Tieto Zásady ochrany osobných údajov môžeme z času na čas aktualizovať. O významných zmenách vás budeme informovať zverejnením nového znenia na tejto stránke spolu s aktualizovaným dátumom.",
     },
     contact: {
-      heading: "10. Kontaktujte nás",
+      heading: "11. Kontaktujte nás",
       bodyBefore: "Ak máte otázky k týmto Zásadám ochrany osobných údajov, kontaktujte nás na: ",
     },
   },

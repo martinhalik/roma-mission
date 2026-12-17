@@ -5,7 +5,8 @@ import Footer from "@/components/Footer";
 import { useTranslation } from "@/components/LanguageProvider";
 
 export default function PrivacyPolicyPage() {
-  const { t } = useTranslation();
+  const { t, dict } = useTranslation();
+  const livesOfSaints = dict.privacyPolicy.livesOfSaints;
 
   const collectedItems = [
     t("privacyPolicy.dataCollected.item1"),
@@ -92,6 +93,12 @@ export default function PrivacyPolicyPage() {
             {t("privacyPolicy.cookies.body")}
           </Section>
 
+          {livesOfSaints && (
+            <Section id="zivoty-svatych" title={livesOfSaints.heading}>
+              {livesOfSaints.body}
+            </Section>
+          )}
+
           <Section title={t("privacyPolicy.security.heading")}>
             {t("privacyPolicy.security.body")}
           </Section>
@@ -118,14 +125,16 @@ export default function PrivacyPolicyPage() {
 }
 
 function Section({
+  id,
   title,
   children,
 }: {
+  id?: string;
   title: string;
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-3">
+    <div id={id} className="flex flex-col gap-3 scroll-mt-24">
       <h2 className="text-[17px] md:text-[18px] font-semibold text-[var(--text-primary)]">
         {title}
       </h2>
