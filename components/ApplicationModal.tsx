@@ -64,6 +64,9 @@ export default function ApplicationModal({
       onClick={handleClose}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
         className="relative w-full max-w-md bg-[var(--bg-card)] border border-[var(--border-default)]"
         onClick={(e) => e.stopPropagation()}
       >

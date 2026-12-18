@@ -317,3 +317,9 @@ html.light {
     margin: 18mm 16mm;
   }
 }
+
+/* The cookie bar (KRM Hub's, over everything at the bottom) waits while a window is open: on a phone it lay over
+   Stripe's Pay button. Nothing is measured before its answer, so it only asks a moment later. */
+body:has([aria-modal="true"]) #krm-consent {
+  display: none !important;
+}
