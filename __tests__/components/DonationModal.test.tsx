@@ -69,6 +69,12 @@ describe("DonationModal", () => {
     expect(screen.queryByText("Give to Roma Mission")).not.toBeInTheDocument();
   });
 
+  // The cookie bar keeps out of the way of a window that says it is one (globals.css): it covered Stripe's Pay button.
+  it("is a modal window by its role, named by its title", () => {
+    renderWithI18n(<DonationModal isOpen={true} onClose={onClose} />);
+    expect(screen.getByRole("dialog", { name: "Give to Roma Mission" })).toHaveAttribute("aria-modal", "true");
+  });
+
   it("renders when open", () => {
     renderWithI18n(<DonationModal isOpen={true} onClose={onClose} />);
     expect(screen.getByText("Give to Roma Mission")).toBeInTheDocument();
