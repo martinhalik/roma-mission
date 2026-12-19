@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/lib/i18n";
 import { resolveRoute } from "@/lib/i18n/routes";
+import { filmCards } from "@/lib/films";
 import { buildLocaleMetadata } from "@/lib/i18n/metadata";
 import MissionPage from "../_components/MissionPage";
 import OurStoryPage from "../_components/OurStoryPage";
@@ -54,7 +55,7 @@ export default async function LocaleSlugPage({
     case "stories":
       return <StoriesPage />;
     case "media":
-      return <MediaPage />;
+      return <MediaPage films={filmCards(locale)} />;
     case "heritage":
       return <HeritagePage />;
     case "liturgy":

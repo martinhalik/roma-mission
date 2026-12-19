@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { LOCALES, DEFAULT_LOCALE } from "@/lib/i18n";
 import { ROUTE_KEYS, buildPath } from "@/lib/i18n/routes";
+import { filmPath } from "@/lib/film";
+import { FILMS } from "@/lib/films";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_URL ?? "https://romamission.eu";
@@ -45,6 +47,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
         alternates: { languages },
       });
     }
+  }
+
+  // Films have a page only in the language of their subtitles.
+  for (const film of FILMS) {
+    entries.push({
+      url: `${SITE_URL}${filmPath(film)}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    });
   }
 
   return entries;
