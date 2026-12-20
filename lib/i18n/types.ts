@@ -31,6 +31,8 @@ export interface Dictionary {
     linkMedia: string;
     linkDocumentary: string;
     linkNews: string;
+    /** The lives of saints are read in Slovak and in Czech only, each on its own address. */
+    livesOfSaints?: { label: string; href: string };
     linkSupport: string;
     linkVolunteer: string;
     linkMissionTrips: string;
