@@ -33,6 +33,7 @@ const cs: Dictionary = {
     linkMedia: "Média",
     linkDocumentary: "Dokument",
     linkNews: "Novinky",
+    livesOfSaints: { label: "Životy svatých", href: "https://zivotysvatych.cz/" },
     linkSupport: "Podpora",
     linkVolunteer: "Dobrovolnictví",
     linkMissionTrips: "Misijní cesty",

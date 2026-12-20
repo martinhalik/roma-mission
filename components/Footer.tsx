@@ -48,7 +48,8 @@ function ThemeToggle({ className = "" }: { className?: string }) {
 }
 
 export default function Footer() {
-  const { t } = useTranslation();
+  const { t, dict } = useTranslation();
+  const lives = dict.footer.livesOfSaints;
 
   const missionLinks: { label: string; routeKey: RouteKey }[] = [
     { label: t("footer.linkOurMission"), routeKey: "mission" },
@@ -126,6 +127,14 @@ export default function Footer() {
                     {item}
                   </LocaleLink>
                 ))}
+                {lives && (
+                  <a
+                    href={lives.href}
+                    className="text-[13px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                  >
+                    {lives.label}
+                  </a>
+                )}
               </div>
             </div>
 
@@ -244,6 +253,11 @@ export default function Footer() {
                   {item}
                 </LocaleLink>
               ))}
+              {lives && (
+                <a href={lives.href} className="text-[12px] text-[var(--text-secondary)]">
+                  {lives.label}
+                </a>
+              )}
             </div>
             <div className="flex flex-col gap-3">
               <p className="text-[10px] font-bold tracking-[1.5px] text-[var(--text-primary)] uppercase">
