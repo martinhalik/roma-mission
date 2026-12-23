@@ -469,22 +469,24 @@ describe("POST /api/stripe/checkout", () => {
 
   describe("where the gift came from", () => {
     const FROM = { utm_source: "youtube", utm_medium: "video", utm_campaign: "reportaz" };
+    // which of the two sites of one Stripe account, and the page's language, for KRM Hub's short mail to the giver
+    const OURS = { site: "romamission.eu", lang: "sk" };
 
     it("goes with the payment and with the monthly gift, so every later payment keeps it", async () => {
       mockCreate.mockResolvedValue({ client_secret: "cs" });
       await POST(makeRequest({ amount: 25, isMonthly: false, locale: "sk", currency: "eur", from: { ...FROM, gclid: "x" } }));
       expect(mockCreate.mock.calls[0][0]).toMatchObject({ metadata: FROM, payment_intent_data: { metadata: FROM } });
-      expect(mockCreate.mock.calls[0][0].metadata).toEqual(FROM);
+      expect(mockCreate.mock.calls[0][0].metadata).toEqual({ ...OURS, ...FROM });
       await POST(makeRequest({ amount: 25, isMonthly: true, locale: "sk", currency: "eur", from: FROM }));
       expect(mockCreate.mock.calls[1][0]).toMatchObject({ metadata: FROM, subscription_data: { metadata: FROM } });
       expect(mockCreate.mock.calls[1][0]).not.toHaveProperty("payment_intent_data");
     });
 
-    it("is left out when it is not known", async () => {
+    it("is left out when it is not known; the site and the language always go", async () => {
       mockCreate.mockResolvedValue({ client_secret: "cs" });
       await POST(makeRequest({ amount: 25, isMonthly: false, locale: "sk", currency: "eur" }));
-      expect(mockCreate.mock.calls[0][0]).not.toHaveProperty("metadata");
-      expect(mockCreate.mock.calls[0][0]).not.toHaveProperty("payment_intent_data");
+      expect(mockCreate.mock.calls[0][0]).toMatchObject({ metadata: OURS, payment_intent_data: { metadata: OURS } });
+      expect(mockCreate.mock.calls[0][0].metadata).toEqual(OURS);
     });
   });
 });

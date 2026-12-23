@@ -53,6 +53,7 @@ describe("POST /api/stripe/payment-intent", () => {
       currency: "eur",
       description: "One-Time Donation — Roma Mission",
       automatic_payment_methods: { enabled: true },
+      metadata: { site: "romamission.eu", lang: "en" },
     });
   });
 
@@ -76,6 +77,7 @@ describe("POST /api/stripe/payment-intent", () => {
         currency,
         description: "One-Time Donation — Roma Mission",
         automatic_payment_methods: { enabled: true },
+        metadata: { site: "romamission.eu", lang: locale },
       });
     }
   });

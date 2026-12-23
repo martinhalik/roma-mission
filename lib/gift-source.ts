@@ -46,3 +46,9 @@ export function sourceMetadata(from: unknown): Record<string, string> {
   }
   return out;
 }
+
+/**
+ * What every payment says of itself: this site (Stripe's account is shared with krm.sk) and the language it was given in,
+ * so KRM Hub's short mail to the giver is the right one (Martin, 23 Dec 2026), then where the giver came from.
+ */
+export const giftMetadata = (locale: string, from: unknown): Record<string, string> => ({ site: "romamission.eu", lang: locale, ...sourceMetadata(from) });
