@@ -466,4 +466,25 @@ describe("POST /api/stripe/checkout", () => {
       expect(await rounded.json()).toEqual({ error: "Invalid amount" });
     });
   });
+
+  describe("where the gift came from", () => {
+    const FROM = { utm_source: "youtube", utm_medium: "video", utm_campaign: "reportaz" };
+
+    it("goes with the payment and with the monthly gift, so every later payment keeps it", async () => {
+      mockCreate.mockResolvedValue({ client_secret: "cs" });
+      await POST(makeRequest({ amount: 25, isMonthly: false, locale: "sk", currency: "eur", from: { ...FROM, gclid: "x" } }));
+      expect(mockCreate.mock.calls[0][0]).toMatchObject({ metadata: FROM, payment_intent_data: { metadata: FROM } });
+      expect(mockCreate.mock.calls[0][0].metadata).toEqual(FROM);
+      await POST(makeRequest({ amount: 25, isMonthly: true, locale: "sk", currency: "eur", from: FROM }));
+      expect(mockCreate.mock.calls[1][0]).toMatchObject({ metadata: FROM, subscription_data: { metadata: FROM } });
+      expect(mockCreate.mock.calls[1][0]).not.toHaveProperty("payment_intent_data");
+    });
+
+    it("is left out when it is not known", async () => {
+      mockCreate.mockResolvedValue({ client_secret: "cs" });
+      await POST(makeRequest({ amount: 25, isMonthly: false, locale: "sk", currency: "eur" }));
+      expect(mockCreate.mock.calls[0][0]).not.toHaveProperty("metadata");
+      expect(mockCreate.mock.calls[0][0]).not.toHaveProperty("payment_intent_data");
+    });
+  });
 });

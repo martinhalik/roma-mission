@@ -8,6 +8,7 @@ import {
 } from "@/lib/geo";
 import { DEFAULT_LOCALE } from "@/lib/i18n/locales";
 import { buildPath } from "@/lib/i18n/routes";
+import { sourceMetadata } from "@/lib/gift-source";
 import { createStripeClient } from "@/lib/stripe-server";
 
 const stripe = createStripeClient();
@@ -78,11 +79,16 @@ export async function POST(req: NextRequest) {
     : buildOneTimeLineItem(unitAmount, resolved.currency);
   const thankYou = buildPath(resolved.locale ?? DEFAULT_LOCALE, "thankYou");
 
+  const metadata = sourceMetadata(body.from);
+
   const session = await stripe.checkout.sessions.create({
     ui_mode: "embedded",
     mode: body.isMonthly ? "subscription" : "payment",
     line_items: [lineItem],
     return_url: `${baseUrl}${thankYou}`,
+    ...(Object.keys(metadata).length
+      ? { metadata, ...(body.isMonthly ? { subscription_data: { metadata } } : { payment_intent_data: { metadata } }) }
+      : {}),
   });
 
   return NextResponse.json({ clientSecret: session.client_secret });
