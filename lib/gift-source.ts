@@ -12,11 +12,9 @@ export interface GiftSource {
 const CLICKS = ["gad_source", "gad_campaignid", "gclid", "gbraid", "wbraid"];
 const OURS = /(^|\.)(romamission\.eu|stripe\.com)$/;
 
-/** The campaign named in the address (`od=source~medium~campaign`, our letters' short mark, or utm_*), a Google or Facebook click, else the site before this one. */
+/** The campaign named in the address, a Google or Facebook click, else the site before this one. */
 export function readSource(search: string, referrer: string): GiftSource | null {
   const query = new URLSearchParams(search);
-  const [source, medium, campaign] = (query.get("od") ?? "").split("~");
-  if (source) return { utm_source: source, utm_medium: medium, utm_campaign: campaign };
   const named = query.get("utm_source");
   if (named) return { utm_source: named, utm_medium: query.get("utm_medium") ?? undefined, utm_campaign: query.get("utm_campaign") ?? undefined };
   if (CLICKS.some((key) => query.get(key))) return { utm_source: "google-ads", utm_medium: "cpc", utm_campaign: query.get("gad_campaignid") ?? undefined };

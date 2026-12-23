@@ -4,7 +4,7 @@ import { readSource, sourceMetadata } from "@/lib/gift-source";
 describe("where a gift came from", () => {
   it("is the campaign named in the address, before anything else", () => {
     expect(readSource("?utm_source=youtube&utm_campaign=reportaz", "https://www.youtube.com/")).toEqual({ utm_source: "youtube", utm_medium: undefined, utm_campaign: "reportaz" });
-    expect(readSource("?od=newsletter~email~vianoce", "")).toEqual({ utm_source: "newsletter", utm_medium: "email", utm_campaign: "vianoce" });
+    expect(readSource("?utm_source=newsletter&utm_medium=email&utm_campaign=vianoce", "")).toEqual({ utm_source: "newsletter", utm_medium: "email", utm_campaign: "vianoce" });
   });
 
   it("names an advert's campaign, never its click", () => {
