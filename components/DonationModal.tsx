@@ -24,6 +24,7 @@ import {
   type DonationCurrency,
 } from "@/lib/donations";
 import { GEO_COUNTRY_COOKIE } from "@/lib/geo";
+import { giftSource } from "@/lib/gift-source";
 import { MAX_DONATION_MINOR, parseDonationAmount } from "@/lib/donation-amount";
 import { currencyAffix, formatCurrency, formatCurrencyFromMinor, sentenceAfterAmount } from "@/lib/i18n/format";
 import type { Locale } from "@/lib/i18n/locales";
@@ -148,6 +149,7 @@ function PaymentRequestButton({ amount, minor, currency, locale }: PaymentReques
             amount: amountRef.current,
             locale: localeRef.current,
             currency: currencyRef.current,
+            from: giftSource(),
           }),
         });
         const { clientSecret } = await res.json();
@@ -327,6 +329,7 @@ export default function DonationModal({ isOpen, onClose }: DonationModalProps) {
           isMonthly,
           locale,
           currency,
+          from: giftSource(),
         }),
       });
       if (!res.ok) throw new Error("Failed to initiate checkout");
