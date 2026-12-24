@@ -5,7 +5,8 @@ import {
   GEO_COUNTRY_COOKIE,
   resolveVisitorCountry,
 } from "@/lib/geo";
-import { sourceMetadata } from "@/lib/gift-source";
+import { giftMetadata } from "@/lib/gift-source";
+import { DEFAULT_LOCALE } from "@/lib/i18n/locales";
 import { createStripeClient } from "@/lib/stripe-server";
 
 const stripe = createStripeClient();
@@ -32,14 +33,14 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: resolved.error }, { status: resolved.status });
   }
 
-  const metadata = sourceMetadata(body.from);
+  const metadata = giftMetadata(resolved.locale ?? DEFAULT_LOCALE, body.from);
 
   const paymentIntent = await stripe.paymentIntents.create({
     amount: resolved.minor,
     currency: resolved.currency,
     description: "One-Time Donation — Roma Mission",
     automatic_payment_methods: { enabled: true },
-    ...(Object.keys(metadata).length ? { metadata } : {}),
+    metadata,
   });
 
   return NextResponse.json({ clientSecret: paymentIntent.client_secret });
