@@ -18,7 +18,7 @@ const spaceGrotesk = Space_Grotesk({
 // KRM Hub with the IDs set there (Channels > Websites), and only after the visitor's yes (Martin, 7 Dec 2026: "Yes add
 // it but make it really compliant"). Never load a tracker beside it, not even in a cookieless mode. Vercel Analytics
 // stores nothing on the device and stays.
-const CONSENT = "https://krm-hub.vercel.app/api/consent?site=romamission.eu";
+const CONSENT = "https://hub.krm.sk/api/consent?site=romamission.eu";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
