@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
       // A donor's own page and their summary of a year (Martin, 25 Dec 2026): only their own mail holds the address.
       { source: "/my-page/:token", destination: "https://hub.krm.sk/api/donor/:token" },
       { source: "/my-page/:token/:year(20\\d{2})", destination: "https://hub.krm.sk/api/donor/:token/:year" },
+      // What a giver passes on, a photo of the children, and the page where they change its words first (Martin, 28 Dec 2026).
+      { source: "/:lang(en|sk|cs)/children/:at*", destination: "https://hub.krm.sk/api/share/roma/:lang/seen/:at*" },
+      { source: "/:lang(en|sk|cs)/send/:at*", destination: "https://hub.krm.sk/api/share/roma/:lang/send/:at*" },
     ];
   },
   async redirects() {
