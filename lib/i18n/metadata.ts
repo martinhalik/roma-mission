@@ -7,7 +7,8 @@ const SITE_URL =
 
 const OG_IMAGE: Record<RouteKey, string> = {
   home: "/images/mission-about-us.jpg",
-  mission: "/images/our-approach.jpg",
+  // what a giver passes on from the thank-you mail (Martin, 28 Dec 2026: "Daj tam fotku z osady")
+  mission: "/images/mutnik-learning-by-lamp.jpg",
   ourStory: "/images/mission-about-us.jpg",
   locations: "/images/klenovec-chapel.jpeg",
   stories: "/images/testimony-lado.jpg",
