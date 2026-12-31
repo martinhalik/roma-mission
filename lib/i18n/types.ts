@@ -1002,6 +1002,7 @@ export interface Dictionary {
     giveMonthly: string;
     giveOnce: string;
     giveInvalid: string;
+    manage: string;
     bankToggle: string;
     bankUs: string;
     bankIntl: string;

@@ -611,6 +611,13 @@ export default function DonationModal({ isOpen, onClose }: DonationModalProps) {
               {loading ? t("donation.preparing") : giveLabel}
             </button>
 
+            {/* Who gives already: KRM Hub's page mails them the link to change, skip or stop the gift (next.config.ts) */}
+            {isMonthly && (
+              <a href={`/${locale}/my-page`} className="block text-center text-[12px] leading-[1.5] text-[var(--text-muted)] underline underline-offset-[3px] hover:text-[var(--text-secondary)]">
+                {t("donation.manage")}
+              </a>
+            )}
+
             {/* Bank transfer */}
             <div>
               <button
