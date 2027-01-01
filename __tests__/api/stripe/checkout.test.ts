@@ -258,7 +258,7 @@ describe("POST /api/stripe/checkout", () => {
     it.each(cases)(
       "charges $locale in $currency for one-time, monthly preset, monthly custom, and fallback",
       async ({ locale, currency, onetime, monthly, custom }) => {
-        const thankYou = `http://localhost:3000${buildPath(locale, "thankYou")}`;
+        const thankYou = `http://localhost:3000${buildPath(locale, "thankYou")}?session_id={CHECKOUT_SESSION_ID}`;
 
         await POST(makeRequest({ amount: onetime, isMonthly: false, locale, currency }));
         let args = mockCreate.mock.calls.at(-1)?.[0];
@@ -312,7 +312,7 @@ describe("POST /api/stripe/checkout", () => {
         currency: "eur",
         unit_amount: 2550,
       });
-      expect(args.return_url).toBe("http://localhost:3000/en/thank-you");
+      expect(args.return_url).toBe("http://localhost:3000/en/thank-you?session_id={CHECKOUT_SESSION_ID}");
     });
 
     it("rejects EUR for an English visitor in the US", async () => {
@@ -403,7 +403,7 @@ describe("POST /api/stripe/checkout", () => {
     it("falls back to EUR when the locale is missing or unknown", async () => {
       await POST(makeRequest({ amount: 30, isMonthly: false, currency: "usd" }));
       expect(mockCreate.mock.calls[0][0].line_items[0].price_data.currency).toBe("eur");
-      expect(mockCreate.mock.calls[0][0].return_url).toBe("http://localhost:3000/en/thank-you");
+      expect(mockCreate.mock.calls[0][0].return_url).toBe("http://localhost:3000/en/thank-you?session_id={CHECKOUT_SESSION_ID}");
 
       await POST(makeRequest({ amount: 30, isMonthly: true, locale: "xx", currency: "czk" }));
       expect(mockCreate.mock.calls[1][0].line_items[0].price_data).toMatchObject({

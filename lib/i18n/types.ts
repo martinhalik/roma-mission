@@ -973,6 +973,8 @@ export interface Dictionary {
     facebook: string;
     backHome: string;
     learnMission: string;
+    /** whoever gave once may go on every month (components/GoOnMonthly.tsx); {sum} and {day} are filled in */
+    goOn: { title: string; helps: string; label: string; give: string; when: string; begun: string };
   };
   cta: {
     title: string;

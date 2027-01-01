@@ -1344,6 +1344,14 @@ const sk: Dictionary = {
     facebook: "FACEBOOK",
     backHome: "SPÄŤ NA HLAVNÚ",
     learnMission: "ZISTITE VIAC O MISII",
+    goOn: {
+      title: "Pomáhajte deťom každý mesiac",
+      helps: "{sum} pomôže pokryť mesiac doučovania dieťaťa.",
+      label: "Mesačný dar",
+      give: "Dávať {sum} mesačne",
+      when: "Prvý mesačný dar strhneme až {day}. Dnes už nestrhneme nič. Zmeniť alebo ukončiť ho môžete kedykoľvek sami.",
+      begun: "{sum} mesačne, prvý dar strhneme {day}",
+    },
   },
   cta: {
     title: "Pomôžte založiť ďalšiu farnosť.",
