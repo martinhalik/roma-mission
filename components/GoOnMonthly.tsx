@@ -7,6 +7,7 @@ import { isDonationCurrency, type DonationCurrency } from "@/lib/donations";
 import { giftSource } from "@/lib/gift-source";
 import type { Begun } from "@/lib/go-on";
 import { formatCurrency, formatDate } from "@/lib/i18n/format";
+import type { Locale } from "@/lib/i18n/locales";
 import { useTranslation } from "./LanguageProvider";
 
 // Whoever has just given once is asked to go on every month, right under the thanks (lib/go-on.ts; Martin, 31 Dec 2026: "make it
@@ -24,6 +25,9 @@ const SUMS: Record<DonationCurrency, readonly [number, number, number]> = {
   rsd: [600, 1800, 3600],
   mkd: [300, 900, 1800],
 };
+
+/** The day and its month stay on one line. Some dates end in a dot ("31 января 2027 г."): a sentence that ends there keeps one. */
+export const sayDay = (day: string, locale: Locale): string => formatDate(day, locale).replace(" ", "\u00a0");
 
 type Offer = { first: string; currency: DonationCurrency; gift: string };
 export type GoOn = { waiting: boolean; offer: Offer | null; begun: (Begun & { currency: DonationCurrency }) | null };
@@ -101,8 +105,7 @@ export default function GoOnMonthly({ offer }: { offer: Offer }) {
         {t("thankYou.goOn.give").replace("{sum}", say(sum))}
       </button>
       {state === "failed" && <p role="alert" className="text-[12px] text-red-400">{t("donation.error")}</p>}
-      <p className="text-[12px] leading-[1.6] text-[var(--text-muted)]">{/* a date that ends in a dot ("31 января 2027 г.") before the end of a sentence */}
-        {t("thankYou.goOn.when").replace("{day}", formatDate(offer.first, locale)).replace("..", ".")}</p>
+      <p className="text-[12px] leading-[1.6] text-[var(--text-muted)]">{t("thankYou.goOn.when").replace("{day}", sayDay(offer.first, locale)).replace("..", ".")}</p>
       {clientSecret && <Payment clientSecret={clientSecret} label={t("thankYou.goOn.label")} close={t("donation.close")} onClose={() => setClientSecret(null)} />}
     </div>
   );

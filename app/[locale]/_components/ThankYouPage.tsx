@@ -3,9 +3,9 @@
 import LocaleLink from "@/components/LocaleLink";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import GoOnMonthly, { useGoOn } from "@/components/GoOnMonthly";
+import GoOnMonthly, { sayDay, useGoOn } from "@/components/GoOnMonthly";
 import ShareButton from "@/components/ShareButton";
-import { formatCurrency, formatDate } from "@/lib/i18n/format";
+import { formatCurrency } from "@/lib/i18n/format";
 import { useTranslation } from "@/components/LanguageProvider";
 
 const SHARE_URL = "https://romamission.eu";
@@ -40,7 +40,7 @@ export default function ThankYouPage() {
             </p>
             {begun && (
               <p data-testid="begun" className="text-[17px] font-bold leading-[1.5] text-[var(--gold)]">
-                {t("thankYou.goOn.begun").replace("{sum}", formatCurrency(begun.amount, locale, begun.currency)).replace("{day}", formatDate(begun.first, locale))}
+                {t("thankYou.goOn.begun").replace("{sum}", formatCurrency(begun.amount, locale, begun.currency)).replace("{day}", sayDay(begun.first, locale))}
               </p>
             )}
           </div>
