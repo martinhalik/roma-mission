@@ -8,6 +8,7 @@ import {
   resolveVisitorCountry,
 } from "@/lib/geo";
 import { beginning, type Beginning } from "@/lib/go-on";
+import { DICTIONARIES } from "@/lib/i18n";
 import { DEFAULT_LOCALE, isLocale, type Locale } from "@/lib/i18n/locales";
 import { buildPath } from "@/lib/i18n/routes";
 import { giftMetadata } from "@/lib/gift-source";
@@ -32,14 +33,13 @@ function visitorCountry(req: NextRequest): string | null {
   });
 }
 
-function buildMonthlyLineItem(unitAmount: number, currency: DonationCurrency): LineItem {
+const MONTHLY = { name: "Monthly Donation — Roma Mission", description: DONATION_DESCRIPTION };
+
+function buildMonthlyLineItem(unitAmount: number, currency: DonationCurrency, words = MONTHLY): LineItem {
   return {
     price_data: {
       currency,
-      product_data: {
-        name: "Monthly Donation — Roma Mission",
-        description: DONATION_DESCRIPTION,
-      },
+      product_data: words,
       unit_amount: unitAmount,
       recurring: { interval: "month" },
     },
@@ -73,11 +73,12 @@ async function goOn(body: Record<string, unknown>): Promise<NextResponse> {
   if ("error" in begun) return NextResponse.json({ error: begun.error }, { status: begun.status });
 
   const locale = typeof body.locale === "string" && isLocale(body.locale) ? body.locale : DEFAULT_LOCALE;
+  const { label, title } = DICTIONARIES[locale].thankYou.goOn;
   const metadata = { ...giftMetadata(locale, body.from), offer: begun.back ? "own-page" : "thank-you" };
   const baseUrl = process.env.NEXT_PUBLIC_URL ?? "http://localhost:3000";
   const session = await stripe.checkout.sessions.create({
     mode: "subscription",
-    line_items: [buildMonthlyLineItem(minor.minor, currency)],
+    line_items: [buildMonthlyLineItem(minor.minor, currency, { name: `${label} — Roma Mission`, description: title })],
     customer_email: begun.email,
     // the sum on the button, not the same money in the currency of the visitor's country
     adaptive_pricing: { enabled: false },

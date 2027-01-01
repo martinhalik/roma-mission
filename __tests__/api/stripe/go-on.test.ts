@@ -125,6 +125,8 @@ describe("POST /api/stripe/checkout, going on from a gift", () => {
       ui_mode: "hosted", locale: "cs", customer_email: "jana@example.org", success_url: `https://www.romamission.eu${PAGE}?gift=started`, cancel_url: `https://www.romamission.eu${PAGE}`,
       subscription_data: { billing_cycle_anchor: Date.parse("2027-01-20T05:00:00Z") / 1000, metadata: { offer: "own-page" } },
     });
+    // in their language, as the page they came from
+    expect(stripe.create.mock.calls[0]![0].line_items[0].price_data.product_data).toEqual({ name: "Měsíční dar — Roma Mission", description: "Pomáhejte dětem každý měsíc" });
     // a month after the last gift is over: taken at once
     await post(checkout, { begin: { ...begin, first: null }, amount: 300, currency: "czk", isMonthly: true, locale: "cs" });
     expect(stripe.create.mock.calls[1]![0].subscription_data).not.toHaveProperty("billing_cycle_anchor");
