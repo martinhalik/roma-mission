@@ -1375,6 +1375,7 @@ const cs: Dictionary = {
     giveMonthly: "DAROVAT {amount}/MĚS",
     giveOnce: "DAROVAT {amount}",
     giveInvalid: "DAROVAT —",
+    manage: "Už darujete měsíčně? Dar tu můžete změnit, vynechat nebo ukončit.",
     bankToggle: "NEBO DAROVAT BANKOVNÍM PŘEVODEM",
     bankUs: "USA DOMÁCÍ",
     bankIntl: "MEZINÁRODNÍ",

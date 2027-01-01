@@ -1373,6 +1373,7 @@ const sr: Dictionary = {
     giveMonthly: "ДАРУЈТЕ {amount}/МЕС",
     giveOnce: "ДАРУЈТЕ {amount}",
     giveInvalid: "ДАРУЈТЕ —",
+    manage: "Већ донирате месечно? Донацију можете изменити, прескочити или укинути.",
     bankToggle: "ИЛИ ДАРУЈТЕ БАНКОВНИМ ПРЕНОСОМ",
     bankUs: "САД ДОМАЋИ",
     bankIntl: "МЕЂУНАРОДНО",

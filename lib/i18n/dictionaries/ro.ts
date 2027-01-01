@@ -1373,6 +1373,7 @@ const ro: Dictionary = {
     giveMonthly: "DONEAZĂ {amount}/LUNĂ",
     giveOnce: "DONEAZĂ {amount}",
     giveInvalid: "DONEAZĂ —",
+    manage: "Donați lunar? Puteți modifica, omite sau opri donația.",
     bankToggle: "SAU DONEAZĂ PRIN TRANSFER BANCAR",
     bankUs: "SUA INTERN",
     bankIntl: "INTERNAȚIONAL",

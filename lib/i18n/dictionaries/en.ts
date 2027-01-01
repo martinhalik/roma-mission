@@ -1372,6 +1372,7 @@ const en: Dictionary = {
     giveMonthly: "GIVE {amount}/MO",
     giveOnce: "GIVE {amount}",
     giveInvalid: "GIVE —",
+    manage: "Giving monthly? You can change, skip or stop your gift here.",
     bankToggle: "OR GIVE BY BANK TRANSFER",
     bankUs: "US DOMESTIC",
     bankIntl: "INTERNATIONAL",

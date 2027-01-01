@@ -1375,6 +1375,7 @@ const el: Dictionary = {
     giveMonthly: "ΔΩΡΕΑ {amount}/ΜΗΝΑ",
     giveOnce: "ΔΩΡΕΑ {amount}",
     giveInvalid: "ΔΩΡΕΑ —",
+    manage: "Δωρίζετε κάθε μήνα; Μπορείτε να αλλάξετε, να παραλείψετε ή να σταματήσετε τη δωρεά σας.",
     bankToggle: "Ή ΔΩΡΕΑ ΜΕ ΤΡΑΠΕΖΙΚΟ ΕΜΒΑΣΜΑ",
     bankUs: "ΗΠΑ ΕΣΩΤΕΡΙΚΟ",
     bankIntl: "ΔΙΕΘΝΕΣ",

@@ -1373,6 +1373,7 @@ const de: Dictionary = {
     giveMonthly: "SPENDEN {amount}/MO",
     giveOnce: "SPENDEN {amount}",
     giveInvalid: "SPENDEN —",
+    manage: "Sie spenden monatlich? Spende ändern, aussetzen oder beenden.",
     bankToggle: "ODER PER BANKÜBERWEISUNG SPENDEN",
     bankUs: "USA INLAND",
     bankIntl: "INTERNATIONAL",
