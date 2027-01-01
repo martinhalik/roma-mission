@@ -1343,6 +1343,14 @@ const ro: Dictionary = {
     facebook: "FACEBOOK",
     backHome: "ÎNAPOI ACASĂ",
     learnMission: "AFLĂ DESPRE MISIUNE",
+    goOn: {
+      title: "Ajutați copiii în fiecare lună",
+      helps: "{sum} ajută la acoperirea unei luni de meditații pentru un copil.",
+      label: "Donație lunară",
+      give: "Donez {sum} pe lună",
+      when: "Prima donație lunară va fi încasată abia pe {day}. Astăzi nu vă vom mai încasa nimic. O puteți schimba sau opri oricând, fără ajutorul nostru.",
+      begun: "{sum} pe lună, prima încasare pe {day}",
+    },
   },
   cta: {
     title: "Ajutați la întemeierea următoarei parohii.",

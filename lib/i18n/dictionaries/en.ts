@@ -1342,6 +1342,14 @@ const en: Dictionary = {
     facebook: "FACEBOOK",
     backHome: "BACK TO HOME",
     learnMission: "LEARN ABOUT THE MISSION",
+    goOn: {
+      title: "Help the children every month",
+      helps: "{sum} helps cover a month of tutoring for a child.",
+      label: "Monthly gift",
+      give: "Give {sum} a month",
+      when: "Your first monthly gift will be charged on {day}. Nothing more will be charged today. You can change or stop it yourself at any time.",
+      begun: "{sum} a month, first charged on {day}",
+    },
   },
   cta: {
     title: "Help Plant the Next Parish.",

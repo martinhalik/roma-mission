@@ -1343,6 +1343,14 @@ const de: Dictionary = {
     facebook: "FACEBOOK",
     backHome: "ZURÜCK ZUR STARTSEITE",
     learnMission: "MEHR ÜBER DIE MISSION",
+    goOn: {
+      title: "Helfen Sie den Kindern jeden Monat",
+      helps: "{sum} helfen, einen Monat Nachhilfe für ein Kind zu bezahlen.",
+      label: "Monatliche Spende",
+      give: "{sum} monatlich geben",
+      when: "Die erste monatliche Spende buchen wir erst am {day} ab. Heute buchen wir nichts mehr ab. Sie können sie jederzeit selbst ändern oder beenden.",
+      begun: "{sum} monatlich, erste Abbuchung am {day}",
+    },
   },
   cta: {
     title: "Helfen Sie, die nächste Pfarrei zu gründen.",

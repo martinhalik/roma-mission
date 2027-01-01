@@ -3,13 +3,16 @@
 import LocaleLink from "@/components/LocaleLink";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import GoOnMonthly, { sayDay, useGoOn } from "@/components/GoOnMonthly";
 import ShareButton from "@/components/ShareButton";
+import { formatCurrency } from "@/lib/i18n/format";
 import { useTranslation } from "@/components/LanguageProvider";
 
 const SHARE_URL = "https://romamission.eu";
 
 export default function ThankYouPage() {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
+  const { waiting, offer, begun } = useGoOn();
   const shareText = t("thankYou.shareText");
   const shareTitle = t("thankYou.shareTitle");
 
@@ -35,7 +38,17 @@ export default function ThankYouPage() {
             <p className="text-[15px] md:text-[16px] text-[var(--text-secondary)] leading-[1.7]">
               {t("thankYou.intro")}
             </p>
+            {begun && (
+              <p data-testid="begun" className="text-[17px] font-bold leading-[1.5] text-[var(--gold)]">
+                {t("thankYou.goOn.begun").replace("{sum}", formatCurrency(begun.amount, locale, begun.currency)).replace("{day}", sayDay(begun.first, locale))}
+              </p>
+            )}
           </div>
+
+          {offer && <GoOnMonthly offer={offer} />}
+
+          {/* What is under the offer waits for the answer, so that nothing moves when it comes */}
+          <div className={`flex w-full flex-col items-center gap-8 ${waiting ? "invisible" : ""}`}>
 
           {/* Tax notice */}
           <div className="w-full border border-[var(--border-default)] bg-[var(--bg-card)] px-4 py-3 flex gap-3 items-start text-left">
@@ -133,6 +146,7 @@ export default function ThankYouPage() {
             >
               {t("thankYou.learnMission")}
             </LocaleLink>
+          </div>
           </div>
         </div>
       </div>

@@ -140,7 +140,8 @@ function PaymentRequestButton({ amount, minor, currency, locale }: PaymentReques
     });
 
     pr.on("paymentmethod", async (ev) => {
-      const thankYou = buildPath(localeRef.current, "thankYou");
+      // with the number of the payment, as Stripe's own form returns: the page then offers to go on every month
+      const thanks = (payment: string) => `${buildPath(localeRef.current, "thankYou")}?payment=${payment}`;
       try {
         const res = await fetch("/api/stripe/payment-intent", {
           method: "POST",
@@ -162,9 +163,9 @@ function PaymentRequestButton({ amount, minor, currency, locale }: PaymentReques
         ev.complete("success");
         if (paymentIntent.status === "requires_action") {
           const { error: actionError } = await stripe.confirmCardPayment(clientSecret);
-          if (!actionError) window.location.href = thankYou;
+          if (!actionError) window.location.href = thanks(paymentIntent.id);
         } else {
-          window.location.href = thankYou;
+          window.location.href = thanks(paymentIntent.id);
         }
       } catch {
         ev.complete("fail");
