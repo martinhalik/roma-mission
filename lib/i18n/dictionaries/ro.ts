@@ -1345,7 +1345,7 @@ const ro: Dictionary = {
     learnMission: "AFLĂ DESPRE MISIUNE",
     goOn: {
       title: "Ajutați-ne să rămânem",
-      why: "Multe proiecte vin în așezări și apoi pleacă. Încrederea crește, iar copiii învață, atunci când cineva se întoarce mereu la ei. O donație unică ajută astăzi. O donație lunară ne ajută să planificăm din timp și să fim în continuare alături de copii.",
+      why: "Multe proiecte vin în așezări și apoi pleacă. Copiii învață atunci când cineva se întoarce mereu la ei. O donație lunară ne ajută să planificăm din timp și să fim în continuare alături de copii.",
       helps: "{sum} ajută la acoperirea unei luni de meditații pentru un copil.",
       coffee: { one: "Pentru dumneavoastră înseamnă cam {n} cafea mai puțin pe lună.", few: "Pentru dumneavoastră înseamnă cam {n} cafele mai puțin pe lună.", other: "Pentru dumneavoastră înseamnă cam {n} de cafele mai puțin pe lună." },
       label: "Donație lunară",

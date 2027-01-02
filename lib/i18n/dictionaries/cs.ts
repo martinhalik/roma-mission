@@ -1347,7 +1347,7 @@ const cs: Dictionary = {
     learnMission: "ZJISTĚTE VÍCE O MISII",
     goOn: {
       title: "Pomozte nám zůstat",
-      why: "Mnohé projekty přijdou do osad a pak zase odejdou. Důvěra roste a děti se učí, když se k nim někdo stále vrací. Jednorázový dar pomůže dnes. Měsíční dar nám pomáhá plánovat dopředu a být tu pro děti i nadále.",
+      why: "Mnohé projekty přijdou do osad a pak zase odejdou. Děti se učí, když se k nim někdo stále vrací. Měsíční dar nám pomáhá plánovat dopředu a být tu pro děti i nadále.",
       helps: "{sum} pomůže pokrýt měsíc doučování dítěte.",
       coffee: { one: "Pro vás je to asi o {n} kávu měsíčně méně.", few: "Pro vás je to asi o {n} kávy měsíčně méně.", other: "Pro vás je to asi o {n} káv měsíčně méně." },
       label: "Měsíční dar",

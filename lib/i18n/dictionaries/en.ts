@@ -1344,7 +1344,7 @@ const en: Dictionary = {
     learnMission: "LEARN ABOUT THE MISSION",
     goOn: {
       title: "Help us stay",
-      why: "Many projects come to the settlements and then leave. Trust grows, and children learn, when someone keeps coming back. A one-time gift helps today. A monthly gift helps us plan ahead and keep being there for the children.",
+      why: "Many projects come to the settlements and then leave. Children learn when someone keeps coming back. A monthly gift helps us plan ahead and keep being there for the children.",
       helps: "{sum} helps cover a month of tutoring for a child.",
       coffee: { one: "For you, that is about {n} cup of coffee less a month.", other: "For you, that is about {n} cups of coffee less a month." },
       label: "Monthly gift",
