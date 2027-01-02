@@ -1344,8 +1344,10 @@ const de: Dictionary = {
     backHome: "ZURÜCK ZUR STARTSEITE",
     learnMission: "MEHR ÜBER DIE MISSION",
     goOn: {
-      title: "Helfen Sie den Kindern jeden Monat",
+      title: "Helfen Sie uns zu bleiben",
+      why: "Viele Projekte kommen in die Siedlungen und gehen dann wieder. Kinder lernen, wenn jemand immer wiederkommt. Eine monatliche Spende hilft uns, vorauszuplanen und weiterhin für die Kinder da zu sein.",
       helps: "{sum} helfen, einen Monat Nachhilfe für ein Kind zu bezahlen.",
+      coffee: { one: "Für Sie ist das etwa {n} Kaffee weniger im Monat.", other: "Für Sie sind das etwa {n} Kaffees weniger im Monat." },
       label: "Monatliche Spende",
       give: "{sum} monatlich geben",
       when: "Die erste monatliche Spende buchen wir erst am {day} ab. Heute buchen wir nichts mehr ab. Sie können sie jederzeit selbst ändern oder beenden.",

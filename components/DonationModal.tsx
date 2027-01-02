@@ -23,7 +23,7 @@ import {
   toMinorUnits,
   type DonationCurrency,
 } from "@/lib/donations";
-import { GEO_COUNTRY_COOKIE } from "@/lib/geo";
+import { readGeoCountry } from "@/lib/geo";
 import { giftSource } from "@/lib/gift-source";
 import { MAX_DONATION_MINOR, parseDonationAmount } from "@/lib/donation-amount";
 import { currencyAffix, formatCurrency, formatCurrencyFromMinor, sentenceAfterAmount } from "@/lib/i18n/format";
@@ -65,18 +65,6 @@ function CopyField({ label, value }: { label: string; value: string }) {
       </button>
     </div>
   );
-}
-
-function readGeoCountry(): string | null {
-  if (typeof document === "undefined") return null;
-  let found: string | null = null;
-  for (const part of document.cookie.split(";")) {
-    const [name, ...rest] = part.trim().split("=");
-    if (name !== GEO_COUNTRY_COOKIE) continue;
-    const value = decodeURIComponent(rest.join("=")).trim().toUpperCase();
-    found = /^[A-Z]{2}$/.test(value) ? value : null;
-  }
-  return found;
 }
 
 function readSavedCurrency(): DonationCurrency | null {

@@ -1343,8 +1343,10 @@ const en: Dictionary = {
     backHome: "BACK TO HOME",
     learnMission: "LEARN ABOUT THE MISSION",
     goOn: {
-      title: "Help the children every month",
+      title: "Help us stay",
+      why: "Many projects come to the settlements and then leave. Children learn when someone keeps coming back. A monthly gift helps us plan ahead and keep being there for the children.",
       helps: "{sum} helps cover a month of tutoring for a child.",
+      coffee: { one: "For you, that is about {n} cup of coffee less a month.", other: "For you, that is about {n} cups of coffee less a month." },
       label: "Monthly gift",
       give: "Give {sum} a month",
       when: "Your first monthly gift will be charged on {day}. Nothing more will be charged today. You can change or stop it yourself at any time.",

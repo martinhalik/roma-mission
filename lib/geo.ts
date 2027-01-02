@@ -38,3 +38,14 @@ export function resolveVisitorCountry(input: {
   if (!input.allowOverride) return null;
   return normalizeCountry(input.queryCountry) ?? normalizeCountry(input.cookieCountry);
 }
+
+/** The visitor's country as the middleware left it in the cookie; null on the server, and when it is not known. */
+export function readGeoCountry(): string | null {
+  if (typeof document === "undefined") return null;
+  let found: string | null = null;
+  for (const part of document.cookie.split(";")) {
+    const [name, ...rest] = part.trim().split("=");
+    if (name === GEO_COUNTRY_COOKIE) found = normalizeCountry(decodeURIComponent(rest.join("=")));
+  }
+  return found;
+}
