@@ -110,8 +110,9 @@ export default function GoOnMonthly({ offer }: { offer: Offer }) {
           </label>
         ))}
       </div>
+      {/* two lines are kept for it on a phone, so the button under it stays where it is whichever sum is picked */}
       {less && (
-        <p aria-live="polite" data-testid="coffee" className="flex items-center justify-center gap-2 text-[14px] leading-[1.5] text-[var(--text-secondary)]">
+        <p aria-live="polite" data-testid="coffee" className="flex min-h-[42px] items-center justify-center gap-2 text-[14px] leading-[1.5] sm:min-h-0 text-[var(--text-secondary)]">
           <Coffee size={18} aria-hidden="true" className="shrink-0 text-[var(--gold)]" />
           {less}
         </p>
