@@ -56,6 +56,21 @@ describe("the thank-you page offers to go on every month", () => {
     await waitFor(() => expect(screen.queryByTestId("embedded-checkout")).not.toBeInTheDocument());
   });
 
+  it("says what the sum picked costs in coffees where the giver is, and nothing where we do not know it", async () => {
+    document.cookie = "geo_country=US";
+    at("?session_id=cs_live_a1B2c3D4e5F6");
+    const { unmount } = open();
+    expect(await screen.findByTestId("coffee")).toHaveTextContent("For you, that is about 3 cups of coffee less a month.");
+    fireEvent.click(screen.getAllByRole("radio")[0]!);
+    expect(screen.getByTestId("coffee")).toHaveTextContent("For you, that is about 1 cup of coffee less a month.");
+    unmount();
+    document.cookie = "geo_country=; Max-Age=0";
+    at("?session_id=cs_live_a1B2c3D4e5F6");
+    open();
+    await screen.findByTestId("go-on");
+    expect(screen.queryByTestId("coffee")).not.toBeInTheDocument();
+  });
+
   it("asks by the payment of Apple Pay or Google Pay too, and nobody without one", async () => {
     at("?payment=pi_3Sabcdefghijkl");
     const { unmount } = open();
@@ -109,12 +124,13 @@ describe("the thank-you page offers to go on every month", () => {
   it("has its words in every language, with the same places to fill in", () => {
     for (const { code } of LOCALES) {
       const its = DICTIONARIES[code].thankYou.goOn;
-      for (const [name, places] of Object.entries({ title: [], helps: ["{sum}"], label: [], give: ["{sum}"], when: ["{day}"], begun: ["{sum}", "{day}"] })) {
-        const text = its[name as keyof typeof its];
+      for (const [name, places] of Object.entries({ title: [], why: [], helps: ["{sum}"], label: [], give: ["{sum}"], when: ["{day}"], begun: ["{sum}", "{day}"] })) {
+        const text = its[name as Exclude<keyof typeof its, "coffee">];
         expect(text, `${code} ${name}`).toBeTruthy();
         expect((text.match(/\{\w+\}/g) ?? []).sort(), `${code} ${name}`).toEqual([...places].sort());
-        if (code !== "en") expect(text, `${code} ${name}`).not.toBe(words[name as keyof typeof words]);
+        if (code !== "en") expect(text, `${code} ${name}`).not.toBe(words[name as Exclude<keyof typeof words, "coffee">]);
       }
+      for (const [form, text] of Object.entries(its.coffee)) expect(text.match(/\{\w+\}/g), `${code} coffee ${form}`).toEqual(["{n}"]);
     }
   });
 });

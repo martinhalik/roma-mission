@@ -1345,8 +1345,10 @@ const sk: Dictionary = {
     backHome: "SPÄŤ NA HLAVNÚ",
     learnMission: "ZISTITE VIAC O MISII",
     goOn: {
-      title: "Pomáhajte deťom každý mesiac",
+      title: "Pomôžte nám zostať",
+      why: "Mnohé projekty prídu do osád a potom zase odídu. Dôvera rastie a deti sa učia, keď sa k nim niekto stále vracia. Jednorazový dar pomôže dnes. Mesačný dar nám pomáha plánovať dopredu a byť tu pre deti aj naďalej.",
       helps: "{sum} pomôže pokryť mesiac doučovania dieťaťa.",
+      coffee: { one: "Pre vás je to asi o {n} kávu mesačne menej.", few: "Pre vás je to asi o {n} kávy mesačne menej.", other: "Pre vás je to asi o {n} káv mesačne menej." },
       label: "Mesačný dar",
       give: "Dávať {sum} mesačne",
       when: "Prvý mesačný dar strhneme až {day}. Dnes už nestrhneme nič. Zmeniť alebo ukončiť ho môžete kedykoľvek sami.",
