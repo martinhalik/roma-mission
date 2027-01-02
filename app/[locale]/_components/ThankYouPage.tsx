@@ -22,10 +22,6 @@ export default function ThankYouPage() {
 
       <div className="flex-1 flex items-center justify-center px-5 py-24">
         <div className="flex flex-col items-center text-center gap-8 max-w-[540px]">
-          {/* Icon */}
-          <div className="w-16 h-16 border border-[var(--gold)] flex items-center justify-center">
-            <span className="font-georgia text-[28px] text-[var(--gold)]">✦</span>
-          </div>
 
           {/* Headline */}
           <div className="flex flex-col gap-4">
@@ -36,7 +32,7 @@ export default function ThankYouPage() {
               {t("thankYou.headlineLine1")}<br />{t("thankYou.headlineLine2")}
             </h1>
             <p className="text-[15px] md:text-[16px] text-[var(--text-secondary)] leading-[1.7]">
-              {t("thankYou.intro")}
+              {locale === "sk" ? "Vďaka vám môžeme v tejto práci pokračovať." : "Thanks to you, this work can go on."}
             </p>
             {begun && (
               <p data-testid="begun" className="text-[17px] font-bold leading-[1.5] text-[var(--gold)]">

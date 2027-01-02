@@ -95,34 +95,56 @@ export default function GoOnMonthly({ offer }: { offer: Offer }) {
     }
   };
 
-  return (
-    <div data-testid="go-on" className="w-full flex flex-col gap-4 border border-[var(--gold)] bg-[var(--bg-card)] p-6">
-      <h2 className="text-[20px] font-bold leading-[1.25] text-[var(--text-primary)]">{t("thankYou.goOn.title")}</h2>
-      <p className="text-[14px] leading-[1.6] text-[var(--text-secondary)]">{t("thankYou.goOn.why")}</p>
-      <p className="text-[14px] font-bold leading-[1.6] text-[var(--text-primary)]">{t("thankYou.goOn.helps").replace("{sum}", say(sums[1]))}</p>
-      <div role="radiogroup" aria-label={t("thankYou.goOn.label")} className="grid grid-cols-3 gap-2">
-        {sums.map((one) => (
-          <label key={one} className="relative cursor-pointer">
-            <input type="radio" name="go-on" checked={one === sum} onChange={() => setSum(one)} className="peer absolute inset-0 h-full w-full cursor-pointer opacity-0" />
-            <span className="block whitespace-nowrap border border-[var(--border-strong)] py-3.5 text-[16px] font-bold text-[var(--text-secondary)] peer-checked:border-[var(--gold)] peer-checked:text-[var(--gold)] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--gold)]">
-              {say(one)}
-            </span>
-          </label>
-        ))}
+  // MOCK: three looks to pick from
+  const look = typeof window === "undefined" ? "a" : ((window as unknown as { __look?: string }).__look ?? "a");
+  const W = { sk: { why: "Deti sa učia, keď sa k nim niekto stále vracia.", helps: "{sum} pomôže s mesiacom doučovania dieťaťa", cups: "asi o {n} káv mesačne menej", one: "{n} káv", lesson: "pomoc s mesiacom doučovania", when: "Prvý mesačný dar strhneme až {day}. Kedykoľvek ho môžete zmeniť či zrušiť.", photo: "Foto: Česká televízia" }, en: { why: "Children learn when someone keeps coming back.", helps: "{sum} helps with a month of tutoring for a child", cups: "about {n} cups of coffee less a month", one: "{n} cups of coffee", lesson: "help with a month of tutoring", when: "First gift on {day}. Change or stop it at any time.", photo: "Photo: Czech Television" } }[locale as "sk"]!;
+  const grow = (n: number, text: string) => text.replace("{n}", String(n)).replace("5 káv", "5 káv").replace(/\b([234]) káv/, "$1 kávy");
+  const Cups = ({ size = 20 }: { size?: number }) => <span aria-hidden="true" className="flex flex-wrap items-center justify-center gap-1 text-[var(--gold)]">{Array.from({ length: Math.min(cups ?? 0, 12) }, (_, i) => <Coffee key={i} size={size} strokeWidth={1.75} />)}</span>;
+  const choose = (
+    <div role="radiogroup" aria-label={t("thankYou.goOn.label")} className="grid grid-cols-3 gap-2">
+      {sums.map((one) => (
+        <label key={one} className="relative cursor-pointer">
+          <input type="radio" name="go-on" checked={one === sum} onChange={() => setSum(one)} className="peer absolute inset-0 h-full w-full cursor-pointer opacity-0" />
+          <span className="block whitespace-nowrap border border-[var(--border-strong)] py-3.5 text-[17px] font-bold text-[var(--text-secondary)] peer-checked:border-[var(--gold)] peer-checked:bg-[var(--gold)] peer-checked:text-[var(--on-accent)]">{say(one)}</span>
+        </label>
+      ))}
+    </div>
+  );
+  const button = <button type="button" onClick={open} disabled={state === "opening"} className="w-full bg-[var(--gold)] px-4 py-4 text-[16px] font-bold text-[var(--on-accent)] transition-opacity hover:opacity-90 disabled:opacity-60">{t("thankYou.goOn.give").replace("{sum}", say(sum))}</button>;
+  const when = <p className="text-[12px] leading-[1.5] text-[var(--text-muted)]">{W.when.replace("{day}", sayDay(offer.first, locale))}</p>;
+  const row = cups && <div data-testid="coffee" className="flex flex-col items-center gap-1.5"><Cups /><span className="text-[14px] text-[var(--text-secondary)]">{grow(cups, W.cups)}</span></div>;
+  const shell = "w-full overflow-hidden border border-[var(--gold)] bg-[var(--bg-card)]";
+  const title = t("thankYou.goOn.title");
+
+  if (look === "a") return (
+    <div data-testid="go-on" className={shell}>
+      <img src="/images/offer-a.jpg" alt="" width={1080} height={810} className="block aspect-[4/3] w-full object-cover" />
+      <div className="flex flex-col gap-4 p-5">
+        <div><h2 className="text-[26px] font-bold leading-[1.15] tracking-[-0.5px] text-[var(--text-primary)]">{title}</h2><p className="mt-2 text-[15px] leading-[1.5] text-[var(--text-secondary)]">{W.why}</p></div>
+        {choose}{row}{button}{when}
       </div>
-      {/* two lines are kept for it on a phone, so the button under it stays where it is whichever sum is picked */}
-      {less && (
-        <p aria-live="polite" data-testid="coffee" className="flex min-h-[42px] items-center justify-center gap-2 text-[14px] leading-[1.5] sm:min-h-0 text-[var(--text-secondary)]">
-          <Coffee size={18} aria-hidden="true" className="shrink-0 text-[var(--gold)]" />
-          {less}
-        </p>
-      )}
-      <button type="button" onClick={open} disabled={state === "opening"} className="w-full bg-[var(--gold)] px-4 py-4 text-[14px] font-bold text-[var(--on-accent)] transition-opacity hover:opacity-90 disabled:opacity-60">
-        {t("thankYou.goOn.give").replace("{sum}", say(sum))}
-      </button>
-      {state === "failed" && <p role="alert" className="text-[12px] text-red-400">{t("donation.error")}</p>}
-      <p className="text-[12px] leading-[1.6] text-[var(--text-muted)]">{t("thankYou.goOn.when").replace("{day}", sayDay(offer.first, locale)).replace("..", ".")}</p>
-      {clientSecret && <Payment clientSecret={clientSecret} label={t("thankYou.goOn.label")} close={t("donation.close")} onClose={() => setClientSecret(null)} />}
+    </div>
+  );
+  if (look === "b") return (
+    <div data-testid="go-on" className={shell}>
+      <div className="bg-[#14100a]"><div className="relative">
+        <img src="/images/offer-b.jpg" alt="" width={1080} height={607} className="block aspect-square w-full object-cover object-[16%_50%] sm:aspect-[16/9]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#14100a] to-transparent to-35%" />
+        <span className="absolute right-2 top-2 bg-black/40 px-1.5 py-0.5 text-[10px] text-white/90">{W.photo}</span>
+      </div>
+      <div className="relative -mt-9 px-5 pb-5 text-left text-white"><h2 className="text-[30px] font-bold leading-[1.1] tracking-[-0.5px]">{title}</h2><p className="mt-2 text-[16px] leading-[1.45]">{W.why}</p></div></div>
+      <div className="flex flex-col gap-4 p-5">{choose}{row}{button}{when}</div>
+    </div>
+  );
+  return (
+    <div data-testid="go-on" className={`${shell} flex flex-col gap-4 p-5`}>
+      <div><h2 className="text-[26px] font-bold leading-[1.15] tracking-[-0.5px] text-[var(--text-primary)]">{title}</h2><p className="mt-2 text-[15px] leading-[1.5] text-[var(--text-secondary)]">{W.why}</p></div>
+      <div className="grid grid-cols-[1fr_auto_1fr] items-stretch gap-2">
+        <div className="flex flex-col"><div className="flex h-[132px] items-center justify-center bg-[var(--bg-elevated)] px-3"><Cups size={30} /></div><span className="mt-2 text-[13px] font-bold leading-[1.35] text-[var(--text-primary)]">{cups && grow(cups, W.one)}</span></div>
+        <span aria-hidden="true" className="flex h-[132px] items-center text-[28px] font-bold text-[var(--gold)]">=</span>
+        <div className="flex flex-col"><img src="/images/offer-c.jpg" alt="" className="block h-[132px] w-full object-cover object-center" /><span className="mt-2 text-[13px] font-bold leading-[1.35] text-[var(--text-primary)]">{W.lesson}</span></div>
+      </div>
+      {choose}{button}{when}
     </div>
   );
 }
